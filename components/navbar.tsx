@@ -32,6 +32,13 @@ export default function Navbar() {
               Projects
             </Link>
             <Link
+              href="/services"
+              className={`text-lg font-medium transition-colors px-3 py-2 rounded-md ${isActive("/services") ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-muted"
+                }`}
+            >
+              Services
+            </Link>
+            <Link
               href="/skills"
               className={`text-lg font-medium transition-colors px-3 py-2 rounded-md ${isActive("/skills") ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-muted"
                 }`}

@@ -1,7 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { Github, FileText, ArrowRight, Mail, ExternalLink } from "lucide-react"
+import { Github, FileText, ArrowRight, Mail, ExternalLink, Sparkles, Bot, Workflow } from "lucide-react"
 
 export default function Home() {
   return (
@@ -144,6 +144,53 @@ export default function Home() {
                 Live Demo
               </a>
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Services Preview */}
+      <div className="py-20 border-t border-border">
+        <div className="flex items-center justify-between mb-12">
+          <div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-2">Services / What I Offer</h2>
+            <p className="text-muted-foreground">AI-powered websites, agents, and automation — built to ship</p>
+          </div>
+          <Link
+            href="/services"
+            className="text-primary hover:text-primary/80 transition-colors flex items-center gap-2"
+          >
+            View all
+            <ArrowRight size={20} />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="rounded-xl border border-border bg-card p-6 hover:border-primary transition-all duration-300">
+            <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
+              <Sparkles size={20} />
+            </div>
+            <h3 className="font-bold text-foreground mb-2">AI Website Generation</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Prompt-to-website builds — responsive, fast, and deployed live on Vercel.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-6 hover:border-primary transition-all duration-300">
+            <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
+              <Bot size={20} />
+            </div>
+            <h3 className="font-bold text-foreground mb-2">Custom AI Agents</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Tool-calling agents and RAG chatbots built for real, production workflows.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-6 hover:border-primary transition-all duration-300">
+            <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
+              <Workflow size={20} />
+            </div>
+            <h3 className="font-bold text-foreground mb-2">Workflow Automation</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Connecting apps and data sources into a single reliable, hands-off pipeline.
+            </p>
           </div>
         </div>
       </div>

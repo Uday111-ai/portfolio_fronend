@@ -10,8 +10,10 @@ export default function ContactPage() {
     name: "",
     email: "",
     message: "",
+    company: "", // honeypot — real visitors never see or fill this field
   })
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -24,17 +26,29 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setStatus("loading")
+    setErrorMessage(null)
 
-    // Mock submission — no backend required
-    console.log("Contact form submitted:", formData)
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      })
 
-    // Simulate a short network delay
-    await new Promise((resolve) => setTimeout(resolve, 800))
+      const data = await response.json().catch(() => ({}))
 
-    alert("Message sent successfully! Thank you for reaching out.")
-    setStatus("success")
-    setFormData({ name: "", email: "", message: "" })
-    setTimeout(() => setStatus("idle"), 5000)
+      if (!response.ok || !data.success) {
+        throw new Error(data.error || "Something went wrong. Please try again.")
+      }
+
+      setStatus("success")
+      setFormData({ name: "", email: "", message: "", company: "" })
+    } catch (error) {
+      setStatus("error")
+      setErrorMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.")
+    } finally {
+      setTimeout(() => setStatus("idle"), 5000)
+    }
   }
 
   return (
@@ -52,6 +66,17 @@ export default function ContactPage() {
         <div className="rounded-xl border border-border bg-card p-8 md:p-10">
           <h2 className="text-2xl font-bold text-foreground mb-8">Send a Message</h2>
           <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Honeypot field — hidden from real visitors, catches basic bots */}
+            <input
+              type="text"
+              name="company"
+              value={formData.company}
+              onChange={handleChange}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute left-[-9999px] top-auto w-px h-px overflow-hidden"
+            />
             <div>
               <label htmlFor="name" className="block text-sm font-semibold text-foreground mb-2">
                 Name
@@ -105,7 +130,9 @@ export default function ContactPage() {
               <p className="text-sm text-green-500 text-center mt-2">Thanks! I&apos;ll get back to you within 24 hours.</p>
             )}
             {status === "error" && (
-              <p className="text-sm text-red-500 text-center mt-2">Something went wrong. Please try again or email me directly.</p>
+              <p className="text-sm text-red-500 text-center mt-2">
+                {errorMessage || "Something went wrong. Please try again or email me directly."}
+              </p>
             )}
           </form>
         </div>
